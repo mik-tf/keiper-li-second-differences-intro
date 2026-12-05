@@ -10,4 +10,4 @@ Source: [intro.md](intro.md). PDF: [does-the-curve-of-the-li-coefficients-ever-b
 
 ## Cite as
 
-Perreault, M. Does the curve of the Li coefficients ever bend the other way? Introductory text to Sign changes of Keiper-Li second differences, version 1.0.1. https://github.com/mik-tf/keiper-li-second-differences-intro (DOI: [10.5281/zenodo.24577183](https://doi.org/10.5281/zenodo.24577183) (all versions; v1.0 is [10.5281/zenodo.24577184](https://doi.org/10.5281/zenodo.24577184))). See [CITATION.cff](CITATION.cff).
+Perreault, M. Does the curve of the Li coefficients ever bend the other way? Introductory text to Sign changes of Keiper-Li second differences, version 1.0.3. https://github.com/mik-tf/keiper-li-second-differences-intro (DOI: [10.5281/zenodo.24577183](https://doi.org/10.5281/zenodo.24577183) (all versions; v1.0 is [10.5281/zenodo.24577184](https://doi.org/10.5281/zenodo.24577184))). See [CITATION.cff](CITATION.cff).
