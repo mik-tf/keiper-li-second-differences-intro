@@ -2,7 +2,7 @@
 title: 'Does the curve of the Li coefficients ever bend the other way? `\\[1.2ex]\large\itshape`{=latex} Introductory text to Sign changes of Keiper-Li second differences'
 description: "An introduction, without needing equations, to the Li coefficients, a list of numbers built from the Riemann zeta function, and to the question of when their second differences change sign: the reader will understand what was proved and what is not claimed about the Riemann hypothesis. Version 1.0.3 corrects four statements of version 1.0.2."
 author: "Michaël Perreault"
-date: "2026-12-05"
+date: "2026-12-08"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -10,6 +10,9 @@ footer: "© 2026 Michaël Perreault · CC BY 4.0"
 pageof: true
 date_footer: "YYYY-MM-DD"
 header_title: "Does the curve of the Li coefficients ever bend the other way?"
+header-includes:
+  - \usepackage{float}
+  - \floatplacement{figure}{H}
 ---
 
 DOI of this text: [doi:10.5281/zenodo.24577183](https://doi.org/10.5281/zenodo.24577183)
@@ -19,10 +22,6 @@ This is an introductory text to the research paper *Sign changes of Keiper-Li se
 One caution comes first, because the paper itself says it plainly. The paper is about the sign of a certain sequence of numbers. It does not prove the Riemann hypothesis (RH) and it does not disprove it. Neither of its two results contradicts the Riemann hypothesis or Li's criterion, which concern the sign of the Li coefficients themselves, not of the sequence studied here.
 
 > **Status as of 2 December 2026:** on 20 November 2026 Alpöge announced a proof of the Riemann hypothesis, together with a Lean 4 formalization. The Lean FRO and Mathlib Initiative report that the formal proof was checked by the Lean kernel and by independent third-party checkers, and Rubinstein reports that all modules compile, that the five main theorems use only the three standard axioms, and that the independent kernel nanoda found no error (21 November 2026), so, according to these two reports, RH is machine-checked. It is not yet refereed: as of 2 December 2026 the announcement has not been peer reviewed; a working draft by Rubinstein reduces the main inequality to numbered hypotheses that it does not prove, and a written proof of RH, following Alpöge's construction and claiming to be complete, not refereed, was posted on 27 November [[Liu26]](https://arxiv.org/abs/2611.38136), which the author of the paper has not checked. Both results of the paper are unconditional: they assume neither the Riemann hypothesis nor any independence hypothesis, so they do not depend on Alpöge's proof. This note says neither that RH is open nor that it is proved.
-
-# Correction (v1.0.3) {#correction}
-
-Version 1.0.2 made four statements that were not correct, and this version corrects them. The terms are explained in the sections below. In the idea of the first proof, it said that the function is perfectly smooth along the stretch of the positive axis in question, and that the paper checks this by comparing how fast the function can grow near a singular point and along that stretch. In the paper these are two different steps for two different cases. That the function has no singular point between 0 and 1 is a separate fact, which the paper gets from a positivity property and not from a comparison of growth, and it settles only the case where the disc ends before the point 1. When the disc reaches the circle of radius one, the disc ends on the positive axis at the point 1, where the function is singular, so Pringsheim's theorem alone gives no contradiction; that is the case where the paper compares the two rates of growth. This text now gives the two cases one after the other. Version 1.0.2 also said that the paper puts its caution about the Riemann hypothesis first. In the paper that sentence closes the Introduction, so this text now says that the paper says it plainly. Third, the status note of version 1.0.2, dated 27 November 2026, said that no complete human-readable proof had been published, although a written proof that claims to be complete, not refereed, was posted that day. The status note is now dated 2 December 2026 and says that this written proof was posted. The rest of the status note now follows the remark in the author's two companion papers. Fourth, version 1.0.2 said that the error of the approximation used in the computation is smaller than $10^{-160}$. The paper's bound for the first of its two runs is about $2 \cdot 10^{-160}$, which is larger than $10^{-160}$, and it bounds the approximation the computation starts from, not the whole computation. This text now gives that bound and adds that the final interval for $c_{118}$ is narrower than $10^{-100}$. No result of the paper changes. The other changes are small and make the wording more exact or explain a term, for example: the zeros are called the nontrivial ones, the caption of the first figure says why its points lie on the circle, the timing of about a second is that of the first run, the count of 66 sign changes is for $n$ below 3000, and four terms are explained at first use.
 
 # A list of numbers that knows about the zeta function
 
@@ -55,13 +54,13 @@ The paper adds a second proof of the same statement, which splits into two cases
 
 The second result, Theorem 2, is a finite computation, certified by computer. It says that $c_1, c_2, \dots, c_{117}$ are all positive, and that $c_{118}$ is negative, about $-0.000271$. So Xiao's conjecture holds up to $n = 117$ and then fails. (In Xiao's own numbering the first failure is at 119, because he counts one step later.)
 
-The word **certified** means that every number in the computation is carried together with a rigorous band of error, a method called interval arithmetic. The computer does not print a decimal that looks right. It proves, step by step, that each value lies inside a stated interval. For $c_{118}$ the paper gives the interval between $-2.71044467117 \cdot 10^{-4}$ and $-2.71044467115 \cdot 10^{-4}$. In the first of the two runs, the error of the approximation the computation starts from is bounded by about $2 \cdot 10^{-160}$, before it is carried through the later steps. The final interval for $c_{118}$ is narrower than $10^{-100}$.
-
 ![The second differences $c_n$ for $n$ from 1 to 300. Blue: positive, so the curve of Li coefficients bends upward. Red: negative, so it bends downward. The vertical dotted lines mark the five places where the sign changes, at $n = 118, 145, 200, 241$ and $293$. The values are floating-point numbers (ordinary computer decimals, with rounding) from a public table. The signs of $c_1, \dots, c_{118}$ are certified.](figures/intro_fig1_signs.png){width=92%}
 
-The wave in Figure 2 is the whole story. Each zero of zeta contributes a small rotating term to $c_n$, and together these terms add up to a slowly oscillating sequence. At first the upward push wins. Then the oscillation drags the sequence below zero, and it keeps going up and down.
+The word **certified** means that every number in the computation is carried together with a rigorous band of error, a method called interval arithmetic. The computer does not print a decimal that looks right. It proves, step by step, that each value lies inside a stated interval. For $c_{118}$ the paper gives the interval between $-2.71044467117 \cdot 10^{-4}$ and $-2.71044467115 \cdot 10^{-4}$. In the first of the two runs, the error of the approximation the computation starts from is bounded by about $2 \cdot 10^{-160}$, before it is carried through the later steps. The final interval for $c_{118}$ is narrower than $10^{-100}$.
 
 ![A close-up of $c_n$ for $n$ from 100 to 130. The dots fall steadily and cross zero between $n = 117$ and $n = 118$. The circled red dot is $c_{118}$, the first negative value. These are table values in floating point. Only $c_{118}$ carries a certified interval, and the interval is far narrower than the circle that marks it.](figures/intro_fig2_zoom.png){width=92%}
+
+The wave in Figure 2 is the whole story. Each zero of zeta contributes a small rotating term to $c_n$, and together these terms add up to a slowly oscillating sequence. At first the upward push wins. Then the oscillation drags the sequence below zero, and it keeps going up and down.
 
 # How the result was checked
 
@@ -75,9 +74,9 @@ The paper says plainly that the program has not been reviewed by a third party a
 
 # Beyond the first flip
 
-After $n = 118$ the paper does not claim proofs, but a numerical remark. This is **computed**, in floating point, from the public table, and it is not certified. Below $n = 3000$ the sign of $c_n$ changes 66 times. The first runs of constant sign begin at $n = 118$ (negative), $145$ (positive), $200$ (negative), $241$ (positive) and $293$ (negative). Over that range the largest value is about $0.046$, reached at $n = 1$, and the smallest is about $-0.017$.
-
 ![What is established. Proved: infinitely many positive and infinitely many negative $c_n$, without assuming RH. Certified by computer: $c_1, \dots, c_{117}$ positive and $c_{118}$ negative. Computed, not certified: the many sign changes after that.](figures/intro_fig4_coverage.png){width=88%}
+
+After $n = 118$ the paper does not claim proofs, but a numerical remark. This is **computed**, in floating point, from the public table, and it is not certified. Below $n = 3000$ the sign of $c_n$ changes 66 times. The first runs of constant sign begin at $n = 118$ (negative), $145$ (positive), $200$ (negative), $241$ (positive) and $293$ (negative). Over that range the largest value is about $0.046$, reached at $n = 1$, and the smallest is about $-0.017$.
 
 # What this note does not claim
 
@@ -115,3 +114,7 @@ DOI: [doi:10.5281/zenodo.24447746](https://doi.org/10.5281/zenodo.24447746)
 [Liu26] B. Liu, *On a complete written proof of the Riemann Hypothesis*, preprint, arXiv:2611.38136 (v1, 27 November 2026), not peer reviewed. [arXiv:2611.38136](https://arxiv.org/abs/2611.38136)
 
 [Per26] M. Perreault, *Sign changes of Keiper-Li second differences*, 2026, Zenodo. [doi:10.5281/zenodo.24447746](https://doi.org/10.5281/zenodo.24447746).
+
+# Correction (v1.0.3) {#correction}
+
+Version 1.0.2 made four statements that were not correct, and this version corrects them. The terms are explained in the sections below. In the idea of the first proof, it said that the function is perfectly smooth along the stretch of the positive axis in question, and that the paper checks this by comparing how fast the function can grow near a singular point and along that stretch. In the paper these are two different steps for two different cases. That the function has no singular point between 0 and 1 is a separate fact, which the paper gets from a positivity property and not from a comparison of growth, and it settles only the case where the disc ends before the point 1. When the disc reaches the circle of radius one, the disc ends on the positive axis at the point 1, where the function is singular, so Pringsheim's theorem alone gives no contradiction; that is the case where the paper compares the two rates of growth. This text now gives the two cases one after the other. Version 1.0.2 also said that the paper puts its caution about the Riemann hypothesis first. In the paper that sentence closes the Introduction, so this text now says that the paper says it plainly. Third, the status note of version 1.0.2, dated 27 November 2026, said that no complete human-readable proof had been published, although a written proof that claims to be complete, not refereed, was posted that day. The status note is now dated 2 December 2026 and says that this written proof was posted. The rest of the status note now follows the remark in the author's two companion papers. Fourth, version 1.0.2 said that the error of the approximation used in the computation is smaller than $10^{-160}$. The paper's bound for the first of its two runs is about $2 \cdot 10^{-160}$, which is larger than $10^{-160}$, and it bounds the approximation the computation starts from, not the whole computation. This text now gives that bound and adds that the final interval for $c_{118}$ is narrower than $10^{-100}$. No result of the paper changes. The other changes are small and make the wording more exact or explain a term, for example: the zeros are called the nontrivial ones, the caption of the first figure says why its points lie on the circle, the timing of about a second is that of the first run, the count of 66 sign changes is for $n$ below 3000, and four terms are explained at first use.
